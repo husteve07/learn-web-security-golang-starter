@@ -157,15 +157,17 @@
   <a class="brand-link" href="/">Bearly Secure</a>
 </nav>
 <h1 class="auth-heading">Reset Password</h1>
+{{if not .ShowConfirmation}}
 <p class="subtitle">
-  Enter your email address and Bear Mail will send a reset link.
+  If an account exists for that email, Bear Mail will send a reset link shortly.
 </p>
+{{end}}
 <div class="form-message auth-message" aria-live="polite">
   {{- if .Error}}
   <p class="error">{{.Error}}</p>
   {{end}}{{if .ShowConfirmation}}
   <p class="confirmation">
-    Starter reset link: <a href="{{.ResetLink}}">{{.ResetLink}}</a>
+    If an account exists for that email, Bear Mail will send a reset link shortly.
   </p>
   {{end -}}
 </div>
